@@ -1,0 +1,35 @@
+﻿{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulse | Service monitoring</title>
+<link rel="stylesheet" href="{% static 'dashboard/style.css' %}">
+<script defer src="{% static 'dashboard/chart.umd.js' %}"></script>
+<script defer src="{% static 'dashboard/app.js' %}"></script>
+</head>
+<body>
+<header><nav><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#58e2c6"/><path d="M4 18h7l4-10 5 18 4-8h6" stroke="#102438" stroke-width="2.5" stroke-linejoin="round" fill="none"/></svg>
+<strong>Pulse</strong><span>Service monitoring</span><small>Historical data</small></nav></header>
+<main>
+<div class="row intro"><div><h1>Service overview</h1><p id="period"></p></div>
+<form id="filters"><label>Service<select id="service"><option value="">All services</option></select></label>
+<label>From<input type="date" id="start" required></label>
+<label>To<input type="date" id="end" required></label>
+<button type="button" id="reset">Reset</button></form></div>
+<p id="status" role="status">Loading usage data…</p>
+<section id="results" hidden>
+<div id="cards"></div>
+<div class="charts">
+<article><div class="row"><h2>Daily traffic</h2><select id="metric" aria-label="Trend metric"><option value="requests">Requests</option><option value="errors">Errors</option><option value="rate">Error rate</option></select></div>
+<div class="plot"><canvas id="trend" aria-label="Daily traffic trend"></canvas></div></article>
+<article><div class="row"><h2>Cost by service</h2><small>USD</small></div><div class="plot"><canvas id="cost" aria-label="Service costs in dollars"></canvas></div></article>
+</div>
+<aside id="insights"></aside>
+<article><div class="row"><h2>Service performance</h2><input type="search" id="search" placeholder="Search services…" aria-label="Search services or regions"></div>
+<div class="scroll"><table><thead><tr id="columns"></tr></thead><tbody id="rows"></tbody></table></div>
+</article>
+</section>
+<details id="quality" hidden><summary></summary><ul></ul></details>
+</main></body></html>
